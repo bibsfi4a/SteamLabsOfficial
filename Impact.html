@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEAMLabs - Impact Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="https://i.ibb.co/VMyLhxc/IMG-0422.jpg">
+    
+    <style>
+        :root {
+            --theme-primary-blue: #0077ff;
+            --theme-primary-blue-darker: #005fcc;
+            --theme-dark-bg: #000000;
+            --theme-dark-card: #1a1a1a;
+            --theme-text-dark: #1f2937;
+            --theme-text-light: #f9fafb;
+            --theme-text-gray: #6b7280;
+            --theme-light-bg: #f9f9f9;
+            --theme-white: #ffffff;
+            --gg-text-heading: 'Montserrat', sans-serif;
+            --gg-text-sans: 'Lato', sans-serif;
+        }
+
+        /* Basic Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--gg-text-sans);
+            line-height: 1.7; 
+            color: var(--theme-text-light); 
+            background-color: var(--theme-dark-bg);
+            font-size: 16px; 
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--gg-text-heading);
+            color: var(--theme-text-light); 
+            margin-bottom: 1rem; 
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); }
+
+        p {
+            margin-bottom: 1.5rem; 
+            font-size: 1.05rem; 
+            color: #d1d5db;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--theme-primary-blue); 
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--theme-primary-blue-darker);
+        }
+        
+        .container {
+            max-width: 1200px; 
+            width: 90%; 
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-align: center;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s;
+            border: 2px solid var(--theme-primary-blue);
+            background-color: var(--theme-primary-blue);
+            color: var(--theme-white);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0, 119, 255, 0.3);
+            background-color: var(--theme-primary-blue-darker);
+            border-color: var(--theme-primary-blue-darker);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--theme-white);
+            border: 2px solid var(--theme-white);
+        }
+        .btn-outline:hover {
+            background-color: var(--theme-white);
+            color: var(--theme-dark-bg);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); 
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            max-width: 1200px; 
+            width: 90%; 
+            margin: 0 auto;
+        }
+        
+        .logo-img {
+            height: 50px; 
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem; 
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--theme-text-light); 
+            font-weight: 600;
+            font-size: 1rem; 
+            transition: color 0.3s ease;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: var(--theme-primary-blue); 
+            border-bottom-color: var(--theme-primary-blue);
+        }
+
+        .nav-social {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .nav-social a {
+            color: var(--theme-text-light);
+        }
+        .nav-social a:hover {
+            color: var(--theme-primary-blue);
+        }
+        .nav-social svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .burger div {
+            width: 25px; 
+            height: 3px; 
+            background-color: var(--theme-text-light); 
+            margin: 5px; 
+            transition: all 0.3s ease;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .impact-hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.ibb.co/VMyLhxc/IMG-0422.jpg') no-repeat center center/cover;
+            color: var(--theme-white);
+            text-align: center;
+            padding: 6rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .impact-hero-content {
+            max-width: 800px; 
+        }
+        .impact-hero-content h1 {
+            color: #fff;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+        .impact-hero-content p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 0;
+        }
+
+        /* Stats Section Redesign */
+        .stats-section {
+            background-color: #080808;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+        .stat-item strong {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(45deg, var(--theme-primary-blue), #4db8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .stat-item span {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 1rem;
+            color: #9ca3af;
+            letter-spacing: 1px;
+        }
+
+        /* Initiatives Timeline Section */
+        .initiatives-section {
+            padding-bottom: 2rem;
+        }
+        .initiatives-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .initiatives-timeline::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            bottom: 20px;
+            width: 4px;
+            background: var(--theme-dark-card);
+            border-radius: 2px;
+        }
+        .initiative-card {
+            position: relative;
+            padding: 2rem;
+            margin-left: 60px;
+            margin-bottom: 3rem;
+            background: var(--theme-dark-card);
+            border-radius: 12px;
+            border: 1px solid #2d3748;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .initiative-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 0 25px rgba(0, 119, 255, 0.2);
+        }
+        .initiative-card::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: -49px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--theme-primary-blue);
+            border: 4px solid var(--theme-dark-bg);
+            z-index: 1;
+        }
+        .initiative-card h3 {
+            margin-top: 0;
+        }
+        .initiative-card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background-color: #080808;
+        }
+        .testimonial-card {
+            background-color: var(--theme-dark-card);
+            border: 1px solid #2d3748;
+            padding: 2.5rem;
+            border-radius: 12px;
+            position: relative;
+        }
+        .testimonial-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--theme-white);
+        }
+        .testimonial-author span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--theme-primary-blue);
+        }
+        .testimonial-card::before {
+            content: '“';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 5rem;
+            color: rgba(0, 119, 255, 0.1);
+            line-height: 1;
+            z-index: 0;
+        }
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+        }
+        .cta-section h2 {
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 2rem;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #9ca3af;
+            padding: 5rem 0 2rem;
+            font-size: 0.9rem;
+        }
+        footer .container {
+            max-width: 1200px;
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .footer-about {
+            max-width: 300px;
+        }
+        .footer-about p {
+            color: #9ca3af;
+            margin-top: 1rem;
+        }
+        .footer-grid {
+            display: flex;
+            gap: 4rem;
+            flex-grow: 1;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        .footer-col h4 {
+            color: var(--theme-white);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+        .footer-col a {
+            color: #9ca3af;
+        }
+        .footer-col a:hover {
+            color: var(--theme-white);
+        }
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section { padding: 4rem 0; }
+            .nav-links, .nav-social { display: none; }
+            .burger { display: block; }
+            
+            .nav-links-mobile {
+                display: flex;
+                position: fixed;
+                right: 0;
+                top: 0; 
+                height: 100vh;
+                background-color: rgba(0,0,0,0.95);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 70%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+                gap: 2rem;
+            }
+            .nav-links-mobile.nav-active {
+                transform: translateX(0%);
+            }
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+            
+            .footer-top, .footer-grid {
+                flex-direction: column;
+            }
+            .initiatives-timeline::before { left: 10px; }
+            .initiative-card { margin-left: 40px; padding: 1.5rem; }
+            .initiative-card::before { left: -39px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html" aria-label="STEAMLabs Home">
+                    <img src="https://i.ibb.co/Xf4CCb4j/Screenshot-2025-08-30-at-12-40-21-AM.png" alt="STEAMLabs Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html#get-involved">Get Involved</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="members.html">Our Board</a></li>
+                <li><a href="Impact.html">Impact</a></li>
+            </ul>
+            <div class="nav-social">
+                <a href="https://www.instagram.com/steamlabs_official" target="_blank" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.644-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+            </div>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="impact-hero-section">
+            <div class="impact-hero-content">
+                <h1>Our Impact</h1>
+                <p>Making a tangible difference in communities, one student at a time.</p>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container">
+                <div class="section-title">
+                     <h2>Our Impact by the Numbers</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <strong data-goal="100">0+</strong>
+                        <span>active volunteers nationwide</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong data-goal="1000">0+</strong>
+                        <span>students inspired through workshops and camps</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong data-goal="11">0</strong>
+                        <span>U.S. chapters leading local programs</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong data-goal="5">0+</strong>
+                        <span>international partner schools supported</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="initiatives-section">
+            <div class="container">
+                 <div class="section-title">
+                    <h2>Our Key Initiatives</h2>
+                </div>
+                <div class="initiatives-timeline">
+                    <div class="initiative-card">
+                        <h3>Hands-On Workshops</h3>
+                        <p>We bring engaging, hands-on science and technology workshops directly to schools and community centers. Our curriculum is designed to spark curiosity and build foundational STEM skills in a fun, collaborative environment.</p>
+                        <img src="https://i.ibb.co/GvVcXDD6/Portland-Rivergrove-Elementary-School.jpg" alt="Students in a workshop" loading="lazy" decoding="async">
+                    </div>
+                    <div class="initiative-card">
+                         <h3>Community Partnerships</h3>
+                         <p>By partnering with local schools, libraries, and organizations, we expand our reach and tailor our programs to meet the specific needs of each community, ensuring that our resources have the maximum possible impact.</p>
+                         <img src="https://i.ibb.co/Rpj8Xw6W/Katy-The-Learning-Experience-Katy-Mills-2.jpg" alt="Mentoring session" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Voices from Our Community</h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p class="testimonial-quote">"STEAMLabs brought a level of excitement to my classroom that I haven't seen in years. The hands-on kits are fantastic, and the student mentors were incredible with my kids."</p>
+                            <p class="testimonial-author">Maria Rodriguez<span>5th Grade Teacher, Houston, TX</span></p>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p class="testimonial-quote">"I never thought I was a 'science person' until the STEAMLabs summer camp. We built a real circuit and it actually worked! It was the coolest thing I've ever done."</p>
+                            <p class="testimonial-author">Leo Chen<span>7th Grade Student, San Diego, CA</span></p>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p class="testimonial-quote">"As a volunteer, it's incredibly rewarding to see the moment a concept 'clicks' for a student. This organization makes a real, tangible difference."</p>
+                            <p class="testimonial-author">David Kim<span>University Volunteer, Portland, OR</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Be Part of the Impact</h2>
+                <p>Your support helps us bring curiosity and innovation to more students. Join our mission to make STEM accessible for all.</p>
+                <div class="cta-buttons">
+                    <a href="index.html#donate" class="btn">Donate Now</a>
+                    <a href="index.html#get-involved" class="btn btn-outline">Become a Volunteer</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-about">
+                     <a href="index.html" aria-label="STEAMLabs Home">
+                        <img src="https://i.ibb.co/Xf4CCb4j/Screenshot-2025-08-30-at-12-40-21-AM.png" alt="STEAMLabs Logo" class="logo-img">
+                    </a>
+                    <p>STEAMLabs is a not-for-profit organization. <a href="index.html#donate">Donate today!</a></p>
+                </div>
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>About</h4>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="members.html">Our Team</a></li>
+                            <li><a href="Impact.html">Our Impact</a></li>
+                        </ul>
+                    </div>
+                     <div class="footer-col">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="index.html#get-involved">Get Involved</a></li>
+                        </ul>
+                    </div>
+                     <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <ul>
+                             <li><a href="mailto:steamlabsintl@gmail.com">steamlabsintl@gmail.com</a></li>
+                        </ul>
+                        <h4>Follow Us</h4>
+                        <div class="nav-social" style="gap: 1rem;">
+                           <a href="https://www.instagram.com/steamlabs_official" target="_blank" aria-label="Instagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.644-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                 <p>&copy; 2025 STEAMLabs. All Rights Reserved. STEAMLabs is a registered 501(c)(3) nonprofit organization.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Nav
+            const burger = document.querySelector('.burger');
+            const navLinksContainer = document.querySelector('header');
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('toggle');
+                let nav = document.querySelector('.nav-links-mobile');
+                if (nav) {
+                    nav.remove();
+                } else {
+                    nav = document.createElement('ul');
+                    nav.className = 'nav-links-mobile';
+                    nav.innerHTML = `
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="index.html#get-involved">Get Involved</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="members.html">Our Board</a></li>
+                        <li><a href="Impact.html">Impact</a></li>
+                    `;
+                    navLinksContainer.appendChild(nav);
+                    setTimeout(() => nav.classList.add('nav-active'), 10);
+                }
+            });
+
+            // Count-up animation
+            const counters = document.querySelectorAll('.stat-item strong[data-goal]');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const goal = parseInt(counter.getAttribute('data-goal'));
+                        const suffix = counter.innerText.replace(/[0-9]/g, ''); // Get suffix like '+'
+                        
+                        counter.innerText = '0' + suffix; // Start from 0
+
+                        let current = 0;
+                        const duration = 2000; // 2 seconds
+                        const stepTime = Math.abs(Math.floor(duration / goal));
+
+                        const timer = setInterval(() => {
+                            current += 1;
+                            counter.innerText = current + suffix;
+                            if (current == goal) {
+                                clearInterval(timer);
+                            }
+                        }, stepTime);
+                        
+                        observer.unobserve(counter); // Animate only once
+                    }
+                });
+            }, {
+                threshold: 0.5 // Start when 50% of the element is visible
+            });
+
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+        });
+    </script>
+</body>
+</html>
